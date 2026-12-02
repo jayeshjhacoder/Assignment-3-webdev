@@ -1,0 +1,423 @@
+/* =========================================================
+   Portfolio - Jayesh Jha
+   Lab 3: Flexbox, Grid, Media Queries, Animations
+   Approach: mobile-first (base styles = mobile, then
+   min-width media queries for tablet and desktop)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ---------- Colour theme (3 main colours) ---------- */
+:root {
+  --primary: #0047ab;       /* blue */
+  --primary-dark: #003380;
+  --accent: #ff7a00;        /* orange */
+  --bg: #f4f6fb;            /* light background */
+  --text: #222222;
+  --white: #ffffff;
+  --border: #dde3ef;
+}
+
+/* ---------- Reset / base ---------- */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Typography hierarchy ---------- */
+h1 { font-size: 2.2rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.5rem; margin: 0 0 1rem; }
+h3 { font-size: 1.15rem; margin: 0 0 0.25rem; color: var(--primary); }
+
+/* ---------- Keyframe animations ---------- */
+@keyframes colorChange {
+  0%   { color: var(--primary); }
+  33%  { color: var(--accent); }
+  66%  { color: #1aa36f; }
+  100% { color: var(--primary); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-3rem); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.6rem); }
+}
+
+/* =========================================================
+   HEADER  (Flexbox: logo + nav)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;       /* stacked on mobile */
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 5%;
+  background-color: var(--primary);
+  box-shadow: 0 0.15rem 0.5rem rgba(0, 0, 0, 0.25);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.logo span { color: var(--accent); }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--white);
+  border-radius: 0.3rem;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.nav-list a:hover {
+  background-color: var(--white);
+  color: var(--primary);
+  transform: translateY(-0.15rem);
+}
+
+/* =========================================================
+   HERO  (Flexbox: text left, image right)
+   ========================================================= */
+.hero {
+  display: flex;
+  flex-direction: column;           /* mobile: text above image */
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 80vh;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 3rem 5%;
+  text-align: center;
+}
+
+.hero-text { animation: slideInLeft 1s ease-out both; }
+
+.hero-greeting {
+  margin: 0;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hero-role { font-size: 1.3rem; }
+
+.color-change {
+  font-weight: 700;
+  animation: colorChange 4s linear infinite;   /* color-changing text */
+}
+
+.hero-desc { max-width: 32rem; margin: 0 auto 1.5rem; }
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hero-image { flex-shrink: 0; }
+
+.hero-image img {
+  display: block;
+  width: 12rem;
+  height: 12rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0.25rem solid var(--primary);
+  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.8rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--primary);
+  border: 0.125rem solid var(--primary);
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.07);
+  box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.25);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+/* =========================================================
+   SECTIONS (shared)
+   ========================================================= */
+.section {
+  padding: 3rem 5%;
+  animation: fadeSlideUp 0.9s ease-out both;
+}
+
+.section-alt { background-color: var(--white); }
+
+.section-title {
+  position: relative;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-title::after {          /* small accent underline */
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.25rem;
+  margin: 0.5rem auto 0;
+  background-color: var(--accent);
+  border-radius: 1rem;
+}
+
+/* ---------- About ---------- */
+.about-content {
+  max-width: 45rem;
+  margin: 0 auto;
+}
+
+.about-facts {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--white);
+  border-left: 0.3rem solid var(--accent);
+  border-radius: 0.4rem;
+  box-shadow: 0 0.15rem 0.5rem rgba(0, 0, 0, 0.08);
+}
+
+.about-facts li { margin-bottom: 0.3rem; }
+
+/* =========================================================
+   GRID  (Skills + Projects cards)
+   Mobile: 1 column  ->  tablet: 2  ->  desktop: 3
+   ========================================================= */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  box-shadow: 0 0.15rem 0.5rem rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-0.4rem) scale(1.02);
+  box-shadow: 0 0.8rem 1.4rem rgba(0, 0, 0, 0.18);
+  border-color: var(--primary);
+}
+
+.card p { margin: 0.4rem 0 0; font-size: 0.92rem; }
+
+.level {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--accent);
+  border-radius: 1rem;
+}
+
+.tags {
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* =========================================================
+   CONTACT FORM
+   ========================================================= */
+.contact-form {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: var(--bg);
+  border: 0.125rem solid var(--primary);
+  border-radius: 0.6rem;
+}
+
+.form-group { margin-bottom: 1rem; }
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 1px solid var(--primary);
+  border-radius: 0.3rem;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(255, 122, 0, 0.25);
+}
+
+.contact-form .btn { display: block; margin: 0 auto; }
+
+/* =========================================================
+   FOOTER (Flexbox: links + copyright)
+   ========================================================= */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 5%;
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+}
+
+.site-footer p { margin: 0; font-size: 0.85rem; }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--accent); }
+.footer-links.social a { font-weight: 600; }
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--primary);
+  border-radius: 0.4rem;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.back-to-top:hover {
+  background-color: var(--accent);
+  transform: translateY(-0.2rem);
+}
+
+/* =========================================================
+   MEDIA QUERIES (mobile-first)
+   Breakpoints: 600px (large phones), 768px (tablet),
+   1024px (desktop)
+   ========================================================= */
+
+/* ----- Small tablets (>= 37.5em / 600px) ----- */
+@media (min-width: 37.5em) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 2.6rem; }
+}
+
+/* ----- Tablets (>= 48em / 768px) ----- */
+@media (min-width: 48em) {
+  .site-header {
+    flex-direction: row;               /* logo left, nav right */
+    justify-content: space-between;
+    padding: 0.8rem 5%;
+  }
+
+  /* Hero: text on the left, image on the right */
+  .hero {
+    flex-direction: row;
+    text-align: left;
+    gap: 3rem;
+  }
+  .hero-desc { margin-left: 0; }
+  .hero-buttons { justify-content: flex-start; }
+  .hero-image img { width: 16rem; height: 16rem; }
+
+  .section { padding: 4rem 5%; }
+  h2 { font-size: 1.8rem; }
+  h1 { font-size: 3rem; }
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ----- Desktop (>= 64em / 1024px) ----- */
+@media (min-width: 64em) {
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+  h1 { font-size: 3.6rem; }
+  .hero-role { font-size: 1.6rem; }
+  .hero-image img { width: 20rem; height: 20rem; }
+}
+
+/* ----- Respect users who prefer reduced motion ----- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
