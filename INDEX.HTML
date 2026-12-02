@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Jayesh Jha, web development learner">
+  <title>Jayesh Jha | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER (Flexbox: logo + nav) ===== -->
+  <header id="top" class="site-header">
+    <a href="#top" class="logo">Jayesh<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO (Flexbox: text left, image right) ===== -->
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <p class="hero-greeting">Hello, I am</p>
+        <h1>Jayesh Jha</h1>
+        <h2 class="hero-role">I am a <span class="color-change">Full Stack Developer</span></h2>
+        <p class="hero-desc">I am passionate about learning web development and building creative, responsive projects.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4guZ2AF0bJZaHlnrlt8OFL9SshhAMB5aYW9H0qRpdNg&s=10" alt="Portrait of Jayesh Jha">
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <p>I am a B.Tech student who loves turning ideas into working websites. I started with HTML and CSS, and I am now learning JavaScript to make my pages more interactive.</p>
+        <p>I enjoy designing clean layouts, experimenting with animations and learning how real websites are structured. My goal is to grow into a full stack developer who builds fast, accessible and good-looking web applications.</p>
+        <ul class="about-facts">
+          <li><strong>Education:</strong> B.Tech (Core), Sec E</li>
+          <li><strong>Focus:</strong> Front-end web development</li>
+          <li><strong>Currently learning:</strong> JavaScript, Flexbox &amp; Grid</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS (Grid of cards) ===== -->
+    <section id="skills" class="section section-alt">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>HTML</h3>
+          <p class="level">Beginner</p>
+          <p>Semantic page structure, forms, tables and images.</p>
+        </article>
+        <article class="card">
+          <h3>CSS</h3>
+          <p class="level">Beginner</p>
+          <p>Flexbox, Grid, animations and responsive layouts.</p>
+        </article>
+        <article class="card">
+          <h3>JavaScript</h3>
+          <p class="level">Learning</p>
+          <p>Variables, functions and basic DOM manipulation.</p>
+        </article>
+        <article class="card">
+          <h3>Git &amp; GitHub</h3>
+          <p class="level">Learning</p>
+          <p>Version control and publishing projects online.</p>
+        </article>
+        <article class="card">
+          <h3>Responsive Design</h3>
+          <p class="level">Beginner</p>
+          <p>Mobile-first layouts with media queries.</p>
+        </article>
+        <article class="card">
+          <h3>Problem Solving</h3>
+          <p class="level">Learning</p>
+          <p>Breaking tasks into small steps and debugging.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS (Grid of cards) ===== -->
+    <section id="projects" class="section">
+      <h2 class="section-title">My Projects</h2>
+      <div class="card-grid">
+        <article class="card project-card">
+          <h3>Portfolio Website</h3>
+          <p>A personal one-page site to showcase my bio, skills and contact details. Now upgraded with Flexbox, Grid and animations.</p>
+          <p class="tags">HTML · CSS</p>
+        </article>
+        <article class="card project-card">
+          <h3>Medium Clone</h3>
+          <p>A simple blog layout that looks like Medium, built with HTML and CSS to practise typography and page structure.</p>
+          <p class="tags">HTML · CSS</p>
+        </article>
+        <article class="card project-card">
+          <h3>Birthday Card</h3>
+          <p>A creative greeting card page using HTML structure and CSS styling with colours and decorative elements.</p>
+          <p class="tags">HTML · CSS</p>
+        </article>
+        <article class="card project-card">
+          <h3>User Form</h3>
+          <p>A form with name, email and message fields for practising form handling and validation.</p>
+          <p class="tags">HTML · Forms</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section section-alt">
+      <h2 class="section-title">Contact Me</h2>
+      <form action="/submit" method="post" class="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="comments">Message</label>
+          <textarea id="comments" name="comments" rows="4" placeholder="Enter your message" required></textarea>
+        </div>
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <ul class="footer-links social">
+      <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <p>&copy; 2026 Jayesh Jha. All rights reserved.</p>
+  </footer>
+
+  <a href="#top" class="back-to-top">&uarr; Top</a>
+</body>
+</html>
